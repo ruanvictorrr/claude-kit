@@ -15,6 +15,26 @@ bash instalar.sh
 
 Depois, reinicie o Claude Code. Dá para rodar o script de novo quando quiser: o que já está instalado é pulado.
 
+### No Codex (OpenAI)
+
+Quase tudo funciona no Codex também. Precisa ter o Codex CLI e o Node.js:
+
+```bash
+bash instalar-codex.sh
+```
+
+| Item | No Codex |
+|---|---|
+| Skills (todas as 25) | Sim, instaladas em `~/.agents/skills` |
+| `superpowers` | Sim, pela versão para Codex do próprio autor |
+| MCP `playwright` | Sim |
+| MCP `n8n` | Sim, à mão (veja abaixo) |
+| Plugin `data` | Não, só existe para o Claude |
+| Conectores do claude.ai | Não; o Codex tem os conectores próprios, pelo ChatGPT |
+
+Algumas skills citam ferramentas que só o Claude tem (como a `alethe` e partes das de imagem).
+Elas carregam no Codex, mas podem render menos lá.
+
 ## O que vem no kit
 
 ### Plugins
@@ -53,6 +73,12 @@ na pasta [`skills/`](skills/) (licença MIT, em [`skills/LICENSE-taste-skill`](s
   claude mcp add --scope user --transport http n8n http://localhost:5678/mcp-server/http --header "Authorization: Bearer SEU_TOKEN"
   ```
 
+  No Codex, guarde o token numa variável de ambiente (ex.: `N8N_MCP_TOKEN` no seu `~/.zshrc`) e rode:
+
+  ```bash
+  codex mcp add n8n --url http://localhost:5678/mcp-server/http --bearer-token-env-var N8N_MCP_TOKEN
+  ```
+
 ## O que precisa ser feito à mão
 
 ### Conectores do claude.ai
@@ -80,4 +106,12 @@ claude plugin uninstall superpowers@claude-plugins-official
 claude plugin uninstall data@knowledge-work-plugins
 npx skills remove -g <nome-da-skill>
 claude mcp remove playwright --scope user
+```
+
+No Codex:
+
+```bash
+codex plugin remove superpowers@superpowers-dev
+npx skills remove -g <nome-da-skill>
+codex mcp remove playwright
 ```
